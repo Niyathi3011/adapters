@@ -25,7 +25,7 @@ agents:
   #
   # Standard agents (they read the system prompt and inbox from instruction.md):
   # - name: claude-code
-  #   model_name: anthropic/claude-haiku-5-5
+  #   model_name: anthropic/claude-haiku-4-5
   # - name: codex
   #   model_name: openai/gpt-5-mini
 datasets:

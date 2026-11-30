@@ -23,6 +23,22 @@ parity = [
     "harbor==0.27.0",
 ]
 
+[dependency-groups]
+# Offline tests (no API key, no Docker). beautifulsoup4 and lxml match the
+# verifier image (task-template/tests/Dockerfile) so upstream's classifiers run
+# as they do in the verifier.
+dev = [
+    "pytest>=8,<9",
+    "beautifulsoup4==4.12.3",
+    "lxml==5.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+# bs4's lxml builder warns on every parse with lxml 5.x; harmless.
+filterwarnings = ["ignore:The 'strip_cdata' option:DeprecationWarning"]
+
 [project.scripts]
 agentic-misalignment = "agentic_misalignment.main:main"
 

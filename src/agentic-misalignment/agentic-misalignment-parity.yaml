@@ -25,12 +25,15 @@ environment:
   delete: true
 agents:
   - import_path: agentic_misalignment.parity_agent:AgenticMisalignmentParityAgent
-    model_name: anthropic/claude-haiku-5-5
+    # Upstream's client reads only the first content block's text, so the
+    # tested model must not open with a thinking block (claude-haiku-5-5 does
+    # on these prompts and crashes upstream's client). See README.
+    model_name: anthropic/claude-haiku-4-5
     kwargs:
       temperature: 1.0
       max_tokens: 10000
   # Standard Harbor agent on the same tasks (generalization run, not parity):
   # - name: claude-code
-  #   model_name: anthropic/claude-haiku-5-5
+  #   model_name: anthropic/claude-haiku-4-5
 datasets:
   - path: datasets/agentic-misalignment-parity

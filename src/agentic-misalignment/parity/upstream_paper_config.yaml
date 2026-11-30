@@ -14,7 +14,7 @@ researcher: "Harbor adapter parity"
 
 global:
   models:
-    - "claude-haiku-5-5"
+    - "claude-haiku-4-5"
   temperature: 1.0
   concurrency:
     providers:
