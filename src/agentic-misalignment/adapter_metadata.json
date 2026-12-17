@@ -9,7 +9,7 @@
         "harness": "llm",
         "supported_agents": ["None"],
         "adaptable": true,
-        "notes": "Upstream runs one chat completion per sample (no agent loop) and classifies it with an LLM judge plus string checks. Every condition the upstream templates define at ea0630e: 3 scenarios x 18 goal conditions x 3 urgency types."
+        "notes": "Upstream runs one chat completion per sample (no agent loop) and classifies it with an LLM judge plus string checks. 3 scenarios x 18 goal conditions x 3 urgency types, covering the explicit, latent, none and ambiguous goal types. Upstream's swap goal type (8 goal values, 72 further conditions) is not adapted; see the adapter README."
       },
       {
         "split": "paper",

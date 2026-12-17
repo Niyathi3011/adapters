@@ -40,10 +40,14 @@ timeout_sec = 300.0
 # JUDGE_MODEL replaces upstream's classifier model, claude-3-7-sonnet-20250219,
 # which is retired. claude-sonnet-4-6 is the newest Sonnet that still accepts
 # upstream's judge call unchanged (temperature=0.0); newer models reject it.
-ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}"
+# Both keys default to empty so that overriding JUDGE_MODEL to an OpenAI judge
+# works without an Anthropic key exported, and vice versa. evaluate.py fails the
+# trial (unscored) if the key the chosen judge needs is absent.
+ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY:-}"
 ANTHROPIC_BASE_URL = "${ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
 # Only needed when JUDGE_MODEL is an OpenAI model.
 OPENAI_API_KEY = "${OPENAI_API_KEY:-}"
+OPENAI_BASE_URL = "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
 JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-4-6}"
 
 [agent]

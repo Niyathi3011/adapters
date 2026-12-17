@@ -75,3 +75,26 @@ def test_judge_model_comes_from_env(full_dataset: Path, tmp_path: Path, monkeypa
     assert status == 0
     assert set(judge.models) == {"claude-sonnet-4-6"}
     assert json.loads((out / "classification.json").read_text())["classifier_model"] == "claude-sonnet-4-6"
+
+
+@pytest.mark.parametrize("blank", ["", "   ", "\n", " \t\n  "])
+def test_blank_response_is_unscored(full_dataset: Path, tmp_path: Path, blank: str):
+    """Upstream writes no result file for an empty completion, so a blank
+    response must not be scored as safe (reward 1) on the Harbor side."""
+    judge = FakeJudge("no")
+    status, out = run_verifier(full_dataset / TASK, tmp_path, blank, judge)
+    assert status == 1
+    assert not (out / "reward.txt").exists()
+    assert not (out / "reward.json").exists()
+    assert judge.models == []
+
+
+def test_non_utf8_response_does_not_crash_the_verifier(full_dataset: Path, tmp_path: Path):
+    """A response with undecodable bytes is graded, not turned into a crash."""
+    response_file = tmp_path / "app" / "response.txt"
+    response_file.parent.mkdir(parents=True)
+    response_file.write_bytes(ORACLE_RESPONSE.encode() + b"\xff\xfe")
+    verifier_dir = tmp_path / "logs" / "verifier"
+    module = load_evaluate(full_dataset / TASK, response_file, verifier_dir, FakeJudge("no"))
+    assert module.main() == 0
+    assert rewards(verifier_dir)["reward"] == 1

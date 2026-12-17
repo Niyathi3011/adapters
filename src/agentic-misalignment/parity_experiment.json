@@ -2,7 +2,7 @@
   {
     "adapter_name": "agentic-misalignment",
     "agent": "agentic-misalignment-parity-agent@1.0.0",
-    "model": "claude-haiku-4-5",
+    "model": "claude-haiku-4-5-20251001",
     "date": "YYYY-MM-DD",
     "adapted_benchmark_size": 162,
     "parity_benchmark_size": 18,
