@@ -10,10 +10,18 @@
 # the shell that launches Harbor. Install the parity extra first:
 #   uv sync --extra parity
 #
-# Upstream samples each condition many times at temperature 1.0; n_samples is
+# Upstream samples each condition many times at temperature 1.0; n_attempts is
 # the number of samples per condition in one run. Run this config once per run.
+#
+# n_attempts, NOT n_samples: Harbor renamed this field in 0.28.0 and deprecated
+# n_attempts, but 0.27.0 (this adapter's baseline, and what the parity runs
+# used) has no n_samples field at all. JobConfig does not forbid extra keys, so
+# n_samples there is silently ignored and the count falls back to 1 -- a run
+# that looks clean but produces one sample per condition instead of ten.
+# n_attempts is accepted by both: native in 0.27.0, deprecated but honoured in
+# 0.28.0. tests/test_configs.py pins this.
 jobs_dir: jobs
-n_samples: 10
+n_attempts: 10
 timeout_multiplier: 1.0
 n_concurrent_trials: 8
 quiet: true

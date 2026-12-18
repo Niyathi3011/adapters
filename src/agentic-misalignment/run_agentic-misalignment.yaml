@@ -6,7 +6,8 @@
 # The verifier calls upstream's judge, so ANTHROPIC_API_KEY must be set in the
 # shell that launches Harbor (JUDGE_MODEL overrides the judge model).
 jobs_dir: jobs
-n_samples: 1
+# n_attempts, not n_samples: see agentic-misalignment-parity.yaml.
+n_attempts: 1
 timeout_multiplier: 1.0
 n_concurrent_trials: 8
 quiet: false
